@@ -10,6 +10,19 @@ const clean = (fields, form) => {
   return out
 }
 
+const formatCell = (k, val) => {
+  if (val === null || val === undefined || val === '') return '—'
+  if (k === 'precio' || k === 'valor') {
+    return new Intl.NumberFormat('es-CO', {
+      style: 'currency',
+      currency: 'COP',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    }).format(Number(val))
+  }
+  return String(val)
+}
+
 export default function CrudPage({ table, title, fields, columns, order = 'id' }) {
   const [rows, setRows] = useState([])
   const [form, setForm] = useState(null) // null = cerrado
@@ -53,7 +66,7 @@ export default function CrudPage({ table, title, fields, columns, order = 'id' }
           <li key={r.id}>
             <dl>
               {columns.map(([k, label]) => (
-                <div key={k}><dt>{label}</dt><dd>{String(r[k] ?? '—')}</dd></div>
+                <div key={k}><dt>{label}</dt><dd>{formatCell(k, r[k])}</dd></div>
               ))}
             </dl>
             <div className="row">
