@@ -278,3 +278,4 @@ td { padding: .85rem .5rem .85rem 0; border-bottom: 1px solid var(--line); white
 .auth h1 { font-size: 2.2rem; margin-bottom: 1.5rem; }
 .auth button { margin-top: .5rem; min-height: 48px; }
 .auth a { color: var(--muted); font-size: .88rem; text-align: center; padding: .8rem 0; text-decoration: none; }
+.logo { width: 76px; height: 76px; border-radius: 20px; margin-bottom: 1.25rem; }

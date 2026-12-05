@@ -28,6 +28,7 @@ export default function Login() {
   return (
     <div className="auth">
       <form onSubmit={submit}>
+        
         <h1>{mode === 'login' ? 'Inicia sesión' : 'Crea tu cuenta'}</h1>
         {mode === 'register' && <label>Nombre<input required value={f.nombre} onChange={set('nombre')} /></label>}
         <label>Correo<input type="email" required value={f.email} onChange={set('email')} /></label>
